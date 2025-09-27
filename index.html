@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Indus Valley — Preview vs Live QA Checklist</title>
+  <style>
+    :root{--bg:#f7f7fb;--card:#fff;--accent:#0b74df;--muted:#666}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;line-height:1.4;margin:0;background:var(--bg);color:#111}
+    .wrap{max-width:1100px;margin:28px auto;padding:20px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    h1{font-size:20px;margin:0}
+    p.lead{margin:6px 0 18px;color:var(--muted)}
+    .controls{display:flex;gap:8px}
+    button{background:var(--accent);color:#fff;border:0;padding:8px 12px;border-radius:8px;cursor:pointer}
+    .card{background:var(--card);border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 6px 18px rgba(14,20,33,0.06)}
+    .section-title{display:flex;align-items:center;gap:12px}
+    .task{display:grid;grid-template-columns:1fr 260px;gap:12px;padding:10px;border-radius:8px;border:1px solid rgba(12,18,26,0.04);margin:8px 0}
+    .task h4{margin:0;font-size:14px}
+    .task p{margin:6px 0 0;color:var(--muted);font-size:13px}
+    .radios{display:flex;flex-direction:column;gap:6px;padding:6px}
+    label.radio{display:flex;align-items:center;gap:8px;font-size:13px}
+    .meta{font-size:12px;color:var(--muted)}
+    .row{display:flex;gap:8px;flex-wrap:wrap}
+    .export{background:#fff;color:var(--accent);border:1px solid rgba(11,116,223,0.12)}
+    footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+    pre{white-space:pre-wrap;word-break:break-word}
+    @media (max-width:840px){.task{grid-template-columns:1fr}.wrap{padding:12px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Indus Valley — Preview vs Live QA Checklist</h1>
+        <p class="lead">Each task has a 3-state radio group. Select the state for each task as you progress. Use the Export button to copy results as JSON for sharing.</p>
+      </div>
+      <div class="controls">
+        <button id="export">Export JSON</button>
+        <button id="print">Print</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="section-title"><strong>Overall / Global Differences</strong></div>
+
+      <div class="task">
+        <div>
+          <h4>Promo banner / header offers</h4>
+          <p>Update hero text & images to match live site messaging (e.g. FESTIV coupon tiers and exact copy & imagery).</p>
+          <p class="meta">Priority: High • Area: Header/Banner</p>
+        </div>
+        <div class="radios">
+          <label class="radio"><input type="radio" name="task_promo" value="not_started" checked> Not started</label>
+          <label class="radio"><input type="radio" name="task_promo" value="in_progress"> In progress</label>
+          <label class="radio"><input type="radio" name="task_promo" value="done"> Done</label>
+        </div>
+      </div>
+
+      <div class="task">
+        <div>
+          <h4>Navigation menu / categories ordering</h4>
+          <p>Match category order and naming to live site (e.g., Premium Sheet Iron vs Sheet Iron placement).</p>
+          <p class="meta">Priority: High • Area: Nav</p>
+        </div>
+        <div class="radios">
+          <label class="radio"><input type="radio" name="task_nav" value="not_started" checked> Not started</label>
+          <label class="radio"><input type="radio" name="task_nav" value="in_progress"> In progress</label>
+          <label class="radio"><input type="radio" name="task_nav" value="done"> Done</label>
+        </div>
+      </div>
+
+      <div class="task">
+        <div>
+          <h4>Coupon tiers displayed</h4>
+          <p>Update values and coupon names to match the current live offers (FESTIV tiers, up-to-date values).</p>
+          <p class="meta">Priority: High • Area: Offers/Content</p>
+        </div>
+        <div class="radios">
+          <label class="radio"><input type="radio" name="task_coupons" value="not_started" checked> Not started</label>
+          <label class="radio"><input type="radio" name="task_coupons" value="in_progress"> In progress</label>
+          <label class="radio"><input type="radio" name="task_coupons" value="done"> Done</label>
+        </div>
+      </div>
+
+      <div class="task">
+        <div>
+          <h4>Font / spacing subtleties</h4>
+          <p>Tune spacing, alignment, icons, and font weights to match production (headings, margins, line-height).</p>
+          <p class="meta">Priority: Medium • Area: Typography/CSS</p>
+        </div>
+        <div class="radios">
+          <label class="radio"><input type="radio" name="task_spacing" value="not_started" checked> Not started</label>
+          <label class="radio"><input type="radio" name="task_spacing" value="in_progress"> In progress</label>
+          <label class="radio"><input type="radio" name="task_spacing" value="done"> Done</label>
+        </div>
+      </div>
+
+      <div class="task">
+        <div>
+          <h4>Footer / Download Our App / Packaged & Marketed by</h4>
+          <p>Add missing footer columns (4 cols), app badges, and "Packaged & Marketed by" text. Fix overflow.</p>
+          <p class="meta">Priority: High • Area: Footer</p>
+        </div>
+        <div class="radios">
+          <label class="radio"><input type="radio" name="task_footer" value="not_started" checked> Not started</label>
+          <label class="radio"><input type="radio" name="task_footer" value="in_progress"> In progress</label>
+          <label class="radio"><input type="radio" name="task_footer" value="done"> Done</label>
+        </div>
+      </div>
+
+      <div class="task">
+        <div>
+          <h4>Position of the WhatsApp icon</h4>
+          <p>Match exact placement to live site (slightly different vertical position currently).</p>
+          <p class="meta">Priority: Low • Area: Floating CTA</p>
+        </div>
+        <div class="radios">
+          <label class="radio"><input type="radio" name="task_whatsapp" value="not_started" checked> Not started</label>
+          <label class="radio"><input type="radio" name="task_whatsapp" value="in_progress"> In progress</label>
+          <label class="radio"><input type="radio" name="task_whatsapp" value="done"> Done</label>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="card">
+      <div class="section-title"><strong>Home Page Differences (Key Sections)</strong></div>
+
+      <div class="task">
+        <div>
+          <h4>Banner / Hero Section (mobile & desktop)</h4>
+          <p>Update hero banner image & responsive crops to match live site in both mobile and desktop breakpoints.</p>
+          <p class="meta">Priority: High • Area: Hero</p>
+        </div>
+        <div class="radios">
+          <label class="radio"><input type="radio" name="task_hero" value="not_started" checked> Not started</label>
+          <label class="radio"><input type="radio" name="task_hero" value="in_progress"> In progress</label>
+          <label class="radio"><input type="radio" name="task_hero" value="done"> Done</label>
+        </div>
+      </div>
+
+      <div class="task">
+        <div>
+          <h4>Shop our bestseller / Shop By Material / Shop By Product</h4>
+          <p>Match product lists, ordering, and labels to live website. Ensure consistent item ordering across viewport sizes.</p>
+          <p class="meta">Priority: High • Area: Home content</p>
+        </div>
+        <div class="radios">
+          <label class="radio"><input type="radio" name="task_bestseller" value="not_started" checked> Not started</label>
+          <label class="radio"><input type="radio" name="task_bestseller" value="in_progress"> In progress</label>
+          <label class="radio"><input type="radio" name="task_bestseller" value="done"> Done</label>
+        </div>
+      </div>
+
+      <div class="task">
+        <div>
+          <h4>Featured Deals on Combos / Discount banners</h4>
+          <p>Update coupon copy from FREEDOM to FESTIV and ensure banners reflect the live promo values.</p>
+          <p class="meta">Priority: High • Area: Offers</p>
+        </div>
+        <div class="radios">
+          <label class="radio"><input type="radio" name="task_deals" value="not_started" checked> Not started</label>
+          <label class="radio"><input type="radio" name="task_deals" value="in_progress"> In progress</label>
+          <label class="radio"><input type="radio" name="task_deals" value="done"> Done</label>
+        </div>
+      </div>
+
+      <div class="task">
+        <div>
+          <h4>Awards & Accolades — spacing & loop speed</h4>
+          <p>Tune spacing, paddings and autoplay/loop speed to match live website. Fix spacing/padding issues causing overflow.</p>
+          <p class="meta">Priority: Medium • Area: Carousel</p>
+        </div>
+        <div class="radios">
+          <label class="radio"><input type="radio" name="task_awards" value="not_started" checked> Not started</label>
+          <label class="radio"><input type="radio" name="task_awards" value="in_progress"> In progress</label>
+          <label class="radio"><input type="radio" name="task_awards" value="done"> Done</label>
+        </div>
+      </div>
+
+      <div class="task">
+        <div>
+          <h4>Product listing — padding between lines</h4>
+          <p>Fix vertical padding/gap between product rows to match live spacing precisely.</p>
+          <p class="meta">Priority: Medium • Area: Listing CSS</p>
+        </div>
+        <div class="radios">
+          <label class="radio"><input type="radio" name="task_listing_padding" value="not_started" checked> Not started</label>
+          <label class="radio"><input type="radio" name="task_listing_padding" value="in_progress"> In progress</label>
+          <label class="radio"><input type="radio" name="task_listing_padding" value="done"> Done</label>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="card">
+      <div class="section-title"><strong>Category Pages</strong></div>
+
+      <div class="task">
+        <div>
+          <h4>Breadcrumbs / page header title</h4>
+          <p>Match font size, breadcrumb spacing and top margin to live site for category pages.</p>
+          <p class="meta">Priority: Medium • Area: Category header</p>
+        </div>
+        <div class="radios">
+          <label class="radio"><input type="radio" name="task_breadcrumbs" value="not_started" checked> Not started</label>
+          <label class="radio"><input type="radio" name="task_breadcrumbs" value="in_progress"> In progress</label>
+          <label class="radio"><input type="radio" name="task_breadcrumbs" value="done"> Done</label>
+        </div>
+      </div>
+
+      <div class="task">
+        <div>
+          <h4>Product grid / card layout</h4>
+          <p>Ensure uniform crop/aspect ratio, consistent gaps, and hover effects (zoom, add-to-cart overlay) match the live site.</p>
+          <p class="meta">Priority: High • Area: Grid/Cards</p>
+        </div>
+        <div class="radios">
+          <label class="radio"><input type="radio" name="task_cards" value="not_started" checked> Not started</label>
+          <label class="radio"><input type="radio" name="task_cards" value="in_progress"> In progress</label>
+          <label class="radio"><input type="radio" name="task_cards" value="done"> Done</label>
+        </div>
+      </div>
+
+      <div class="task">
+        <div>
+          <h4>Product name, price typography, discount labels</h4>
+          <p>Align font sizes and ensure strike-through price and discount badges are vertically aligned like live site.</p>
+          <p class="meta">Priority: High • Area: Card Typography</p>
+        </div>
+        <div class="radios">
+          <label class="radio"><input type="radio" name="task_price_typo" value="not_started" checked> Not started</label>
+          <label class="radio"><input type="radio" name="task_price_typo" value="in_progress"> In progress</label>
+          <label class="radio"><input type="radio" name="task_price_typo" value="done"> Done</label>
+        </div>
+      </div>
+
+      <div class="task">
+        <div>
+          <h4>Filter / sidebar / sorting UI</h4>
+          <p>Match spacing, alignment and functioning of filter checkboxes, sliders and labels to live site. Ensure filters are operational.</p>
+          <p class="meta">Priority: High • Area: Filters</p>
+        </div>
+        <div class="radios">
+          <label class="radio"><input type="radio" name="task_filters" value="not_started" checked> Not started</label>
+          <label class="radio"><input type="radio" name="task_filters" value="in_progress"> In progress</label>
+          <label class="radio"><input type="radio" name="task_filters" value="done"> Done</label>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="card">
+      <div class="section-title"><strong>Product Detail Page (PDP)</strong></div>
+
+      <div class="task">
+        <div>
+          <h4>Global formatting on PDP (title / breadcrumb / spacing)</h4>
+          <p>Match font, spacing, and remove unwanted line under title. Add star rating and "BESTSELLER" section if missing.</p>
+          <p class="meta">Priority: High • Area: PDP header</p>
+        </div>
+        <div class="radios">
+          <label class="radio"><input type="radio" name="task_pdp_global" value="not_started" checked> Not started</label>
+          <label class="radio"><input type="radio" name="task_pdp_global" value="in_progress"> In progress</label>
+          <label class="radio"><input type="radio" name="task_pdp_global" value="done"> Done</label>
+        </div>
+      </div>
+
+      <div class="task">
+        <div>
+          <h4>Image gallery / thumbnails / zoom</h4>
+          <p>Add hover-zoom on desktop and full-screen zoom modal on mobile (with close button) to match live behaviour.</p>
+          <p class="meta">Priority: High • Area: Gallery</p>
+        </div>
+        <div class="radios">
+          <label class="radio"><input type="radio" name="task_pdp_gallery" value="not_started" checked> Not started</label>
+          <label class="radio"><input type="radio" name="task_pdp_gallery" value="in_progress"> In progress</label>
+          <label class="radio"><input type="radio" name="task_pdp_gallery" value="done"> Done</label>
+        </div>
+      </div>
+
+      <div class="task">
+        <div>
+          <h4>Price, discount, tax info layout</h4>
+          <p>Ensure discount badge, strike-through price, final price and tax text are placed and styled like live site. Include "incl of all taxes" text where present.</p>
+          <p class="meta">Priority: High • Area: Pricing</p>
+        </div>
+        <div class="radios">
+          <label class="radio"><input type="radio" name="task_pdp_price" value="not_started" checked> Not started</label>
+          <label class="radio"><input type="radio" name="task_pdp_price" value="in_progress"> In progress</label>
+          <label class="radio"><input type="radio" name="task_pdp_price" value="done"> Done</label>
+        </div>
+      </div>
+
+      <div class="task">
+        <div>
+          <h4>Variant selection / quantity / add to cart UI</h4>
+          <p>Match sizing, spacing, disabled states, plus/minus sizing, overlays and helper tooltips to live site behaviour.</p>
+          <p class="meta">Priority: High • Area: Add-to-cart</p>
+        </div>
+        <div class="radios">
+          <label class="radio"><input type="radio" name="task_pdp_add" value="not_started" checked> Not started</label>
+          <label class="radio"><input type="radio" name="task_pdp_add" value="in_progress"> In progress</label>
+          <label class="radio"><input type="radio" name="task_pdp_add" value="done"> Done</label>
+        </div>
+      </div>
+
+      <div class="task">
+        <div>
+          <h4>Tabs — More Information / FAQ / A+ images</h4>
+          <p>Add "More Information" tab above FAQ and append gallery images as A+ images below description as on live site.</p>
+          <p class="meta">Priority: High • Area: PDP tabs/SEO content</p>
+        </div>
+        <div class="radios">
+          <label class="radio"><input type="radio" name="task_pdp_tabs" value="not_started" checked> Not started</label>
+          <label class="radio"><input type="radio" name="task_pdp_tabs" value="in_progress"> In progress</label>
+          <label class="radio"><input type="radio" name="task_pdp_tabs" value="done"> Done</label>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="card">
+      <div class="section-title"><strong>Cart / Cart Slider / Cart UI</strong></div>
+
+      <div class="task">
+        <div>
+          <h4>Cart count in header & immediate update</h4>
+          <p>Ensure header cart reads "My CART (1)" when 1 item added and updates instantly when adding from category page.</p>
+          <p class="meta">Priority: High • Area: Cart state</p>
+        </div>
+        <div class="radios">
+          <label class="radio"><input type="radio" name="task_cart_count" value="not_started" checked> Not started</label>
+          <label class="radio"><input type="radio" name="task_cart_count" value="in_progress"> In progress</label>
+          <label class="radio"><input type="radio" name="task_cart_count" value="done"> Done</label>
+        </div>
+      </div>
+
+      <div class="task">
+        <div>
+          <h4>Frequently Bought Together — add reviews & subtitle</h4>
+          <p>Add review snippet and subtitle below section title and match live formatting.</p>
+          <p class="meta">Priority: Medium • Area: Upsell</p>
+        </div>
+        <div class="radios">
+          <label class="radio"><input type="radio" name="task_fbt" value="not_started" checked> Not started</label>
+          <label class="radio"><input type="radio" name="task_fbt" value="in_progress"> In progress</label>
+          <label class="radio"><input type="radio" name="task_fbt" value="done"> Done</label>
+        </div>
+      </div>
+
+      <div class="task">
+        <div>
+          <h4>Cart overlay / drawer z-index & blocking elements</h4>
+          <p>Ensure cart overrides videos and WhatsApp button, and that opening cart hides/blocks overlapping elements.</p>
+          <p class="meta">Priority: High • Area: Cart drawer</p>
+        </div>
+        <div class="radios">
+          <label class="radio"><input type="radio" name="task_cart_zindex" value="not_started" checked> Not started</label>
+          <label class="radio"><input type="radio" name="task_cart_zindex" value="in_progress"> In progress</label>
+          <label class="radio"><input type="radio" name="task_cart_zindex" value="done"> Done</label>
+        </div>
+      </div>
+
+    </section>
+
+    <footer>
+      <p>Created for QA & dev handoff — tick radios as you make progress. Export will copy a JSON snapshot of every task state to your clipboard.</p>
+    </footer>
+  </div>
+
+  <script>
+    function collect() {
+      const radios = document.querySelectorAll('input[type=radio]');
+      const map = {};
+      radios.forEach(r => {
+        if (r.checked) {
+          map[r.name] = r.value;
+        }
+      });
+      return map;
+    }
+    document.getElementById('export').addEventListener('click', async ()=>{
+      const data = collect();
+      const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+      try{
+        await navigator.clipboard.writeText(JSON.stringify(data, null, 2));
+        alert('JSON copied to clipboard.\nYou can paste it into a ticket or a file.');
+      }catch(e){
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href=url; a.download='iv-preview-live-qa.json'; a.click(); URL.revokeObjectURL(url);
+      }
+    });
+    document.getElementById('print').addEventListener('click', ()=>window.print());
+  </script>
+</body>
+</html>
